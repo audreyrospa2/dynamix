@@ -1,6 +1,7 @@
 // Homepage copy, one export per section. Edit text here, not in the components.
 // Source: "Dynamix Plus — Complete Brand-Led Website Copy", section 1 (Home).
 import { routes, contact } from './site';
+import { applyOverrides } from './overrides';
 
 export const seo = {
   title: 'Dynamix Plus | Human Intelligence training in Hong Kong',
@@ -250,3 +251,7 @@ export const finalCta = {
   primary: { label: 'Discuss Your Team’s Needs', href: routes.contact },
   whatsapp: { label: 'WhatsApp Jasmine', href: contact.whatsappUrl },
 };
+
+// Everything the client can edit in /admin. Links, ids and layout flags are deliberately not editable.
+export const editable = { seo, hero, pillars, aiHumanity, audiences, connection, workshops, wellness, teamBuilding, approach, framework, timeLadder, stats, clients, about, finalCta };
+applyOverrides('home', editable);

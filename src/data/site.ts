@@ -1,3 +1,5 @@
+import { applyOverrides } from './overrides';
+
 // Site-wide settings: navigation, contact details, routes.
 // Every internal link on the site is defined here so pages can be added
 // (or renamed) in one place.
@@ -34,16 +36,23 @@ export const programmes = {
 
 export const contactAbout = (programme: string) => `${routes.contact}?programme=${encodeURIComponent(programme)}#enquiry`;
 
-export const contact = {
+// Editable in /admin ("Site settings"). The links are derived from the text so they always match.
+export const contactBase = {
   person: 'Jasmine Yick',
   whatsapp: '+852 9686 8469',
-  whatsappUrl: 'https://wa.me/85296868469',
   phone: '+852 3105 1920',
-  phoneUrl: 'tel:+85231051920',
   email: 'info@dynamix.com.hk',
-  emailUrl: 'mailto:info@dynamix.com.hk',
   legal: 'Dynamix Coaching and Consulting Limited',
   brand: 'Dynamix Plus',
+};
+applyOverrides('site', { contact: contactBase });
+
+const digits = (v: string) => v.replace(/\D/g, '');
+export const contact = {
+  ...contactBase,
+  whatsappUrl: `https://wa.me/${digits(contactBase.whatsapp)}`,
+  phoneUrl: `tel:+${digits(contactBase.phone)}`,
+  emailUrl: `mailto:${contactBase.email}`,
 };
 
 export type NavItem = {

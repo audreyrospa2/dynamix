@@ -3,6 +3,7 @@
 // Strings may contain <strong> where the document bolds a term (they are
 // rendered with set:html, so only put trusted text here).
 import { routes, programmes, contactAbout } from './site';
+import { applyOverrides } from './overrides';
 
 type Focus = [string, string, string, string];
 
@@ -497,3 +498,6 @@ export const ctaBand = {
   text: 'Tell us what is getting in the way. We will discuss a learning experience around your people, priorities and available time.',
 };
 export { routes };
+
+export const editable = { about, workshopsPage, wellnessPage, corporatePage, facilitationPage, tailored, approachPage, contactPage, ctaBand };
+applyOverrides('pages', editable);

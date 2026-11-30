@@ -14,13 +14,13 @@ import { contact } from '../data/site';
 
         <div class="btn-row contact__ctas">
           <a class="btn btn--yellow" href="#enquiry">Discuss Your Team’s Needs</a>
-          <a class="btn btn--line" href={contact.whatsappUrl} rel="noopener">WhatsApp Jasmine</a>
+          <a class="btn btn--line" href={contact.whatsappUrl} rel="noopener noreferrer">WhatsApp Jasmine</a>
         </div>
 
         <div class="contact__details">
           <h2 class="contact__details-title">{contact.brand} enquiries — {contact.person}</h2>
           <dl>
-            <div><dt>WhatsApp</dt><dd><a href={contact.whatsappUrl} rel="noopener">{contact.whatsapp}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href={contact.whatsappUrl} rel="noopener noreferrer">{contact.whatsapp}</a></dd></div>
             <div><dt>Phone</dt><dd><a href={contact.phoneUrl}>{contact.phone}</a></dd></div>
             <div><dt>Email</dt><dd><a href={contact.emailUrl}>{contact.email}</a></dd></div>
           </dl>
@@ -30,15 +30,15 @@ import { contact } from '../data/site';
       <form class="form" id="enquiry" novalidate data-wa={contact.whatsappUrl} data-email={contact.email}>
         <div class="field">
           <label for="f-name">Name <span class="req">required</span></label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required />
+          <input id="f-name" name="name" type="text" maxlength="100" autocomplete="name" required />
         </div>
         <div class="field">
           <label for="f-org">Organisation</label>
-          <input id="f-org" name="organisation" type="text" autocomplete="organization" />
+          <input id="f-org" name="organisation" type="text" maxlength="150" autocomplete="organization" />
         </div>
         <div class="field">
           <label for="f-email">Work Email <span class="req">required</span></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required />
+          <input id="f-email" name="email" type="email" maxlength="150" autocomplete="email" required />
         </div>
         <div class="field">
           <label for="f-programme">Programme Interest</label>
@@ -49,7 +49,7 @@ import { contact } from '../data/site';
         </div>
         <div class="field">
           <label for="f-message">Your Team’s Needs <span class="req">required</span></label>
-          <textarea id="f-message" name="message" rows="5" required></textarea>
+          <textarea id="f-message" name="message" rows="5" maxlength="2000" required></textarea>
         </div>
 
         <fieldset class="optional">
@@ -64,12 +64,12 @@ import { contact } from '../data/site';
             </div>
             <div class="field">
               <label for="f-date">Preferred Date</label>
-              <input id="f-date" name="date" type="text" />
+              <input id="f-date" name="date" type="text" maxlength="60" />
             </div>
           </div>
           <div class="field">
             <label for="f-budget">Budget Range</label>
-            <input id="f-budget" name="budget" type="text" />
+            <input id="f-budget" name="budget" type="text" maxlength="60" />
           </div>
         </fieldset>
 
@@ -132,7 +132,7 @@ import { contact } from '../data/site';
       const body = lines.join('\n');
 
       if (channel === 'whatsapp') {
-        window.open(`${form.dataset.wa}?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+        window.open(`${form.dataset.wa}?text=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer');
       } else {
         const topic = v('programme');
         const subject = topic ? `Enquiry: ${topic}` : 'Enquiry from the Dynamix Plus website';

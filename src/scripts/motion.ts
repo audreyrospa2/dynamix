@@ -1,14 +1,15 @@
-// Motion is limited to two moments:
+// Motion is limited to two moments, both on the homepage:
 //  1. the hero: the three figures walk in once on load
 //  2. the time ladder: the bars grow to their length as you scroll to them
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
+// GSAP is loaded on demand, so pages without these elements download none of it.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasHero = !!document.querySelector('[data-hero-figure]');
+const hasLadder = !!document.querySelector('[data-ladder-bar]');
 
-if (!reduce) {
+if (!reduce && (hasHero || hasLadder)) {
+  const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+  gsap.registerPlugin(ScrollTrigger);
+
   const figures = gsap.utils.toArray<HTMLElement>('[data-hero-figure]');
   if (figures.length) {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });

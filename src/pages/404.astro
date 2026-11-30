@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { routes } from '../data/site';
+---
+
+<BaseLayout title="Page not found | Dynamix Plus" description="This page could not be found.">
+  <PageHero title="This page could not be found." lead="It may have moved, or the link may be incorrect.">
+    <a class="btn btn--yellow" href={routes.home}>Back to the homepage</a>
+    <a class="btn btn--line" href={routes.contact}>Contact us</a>
+  </PageHero>
+</BaseLayout>

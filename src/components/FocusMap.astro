@@ -4,13 +4,15 @@
 interface Props {
   focus: [string, string, string, string];
   heading?: string;
+  /** Always stack the four cells (for narrow cards). */
+  stack?: boolean;
 }
-const { focus, heading = 'Learning focus' } = Astro.props;
+const { focus, heading = 'Learning focus', stack = false } = Astro.props;
 const labels = ['Foundations', 'Development Experience', 'Applied Capabilities', 'Intended Business Outcomes'];
 ---
 
-<div class="focus">
-  <p class="focus__heading">{heading}</p>
+<div class:list={['focus', { 'focus--stack': stack }]}>
+  {heading && <p class="focus__heading">{heading}</p>}
   <ol class="focus__path">
     {
       focus.map((t, i) => (
@@ -39,4 +41,8 @@ const labels = ['Foundations', 'Development Experience', 'Applied Capabilities',
     .focus__cell { border-top: 3px solid var(--yellow); border-bottom: 0; padding: 0.75rem 0 0; }
     .focus__cell:not(:last-child)::after { content: '→'; position: absolute; right: -1.05rem; top: 0.55rem; font-weight: 700; }
   }
+  .focus--stack { margin-top: 0.75rem; }
+  .focus--stack .focus__path { grid-template-columns: 1fr; gap: 0; border-top: 3px solid var(--yellow); }
+  .focus--stack .focus__cell { border-top: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); padding: 0.6rem 0; }
+  .focus--stack .focus__cell:not(:last-child)::after { content: none; }
 </style>

@@ -1,0 +1,206 @@
+---
+// Left: a fixed panel listing the sessions (click one to jump to it) with arrows.
+// Right: photo cards that scroll by themselves, pause on hover/focus, and can be dragged.
+import FocusMap from './FocusMap.astro';
+
+interface Item {
+  title: string;
+  tagline: string;
+  text: string;
+  focus: [string, string, string, string];
+  image: { src: string; alt: string };
+}
+interface Props { id: string; title: string; items: Item[] }
+const { id, title, items } = Astro.props;
+---
+
+<section class="section on-paper rails" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap rails__grid">
+    <div class="panel">
+      <h2 id={`${id}-title`} class="panel__title">{title}</h2>
+      <ol class="pills">
+        {
+          items.map((x, i) => (
+            <li>
+              <button type="button" class:list={['pill-row', { 'is-on': i === 0 }]} data-i={i}>
+                <span class="pill-row__n" aria-hidden="true">{i + 1}</span>
+                <span>{x.title}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="rail-bar">
+        <button type="button" class="arrow" data-dir="-1" aria-label="Previous session">←</button>
+        <button type="button" class="arrow" data-dir="1" aria-label="Next session">→</button>
+      </div>
+    </div>
+
+    <div class="rail" data-rail tabindex="0" role="region" aria-label={title}>
+      <div class="rail__track">
+        {
+          [0, 1, 2].map((copy) => (
+            <ul class="rail__set" aria-hidden={copy !== 1 ? 'true' : undefined} inert={copy !== 1}>
+              {items.map((x) => (
+                <li class="scard">
+                  <div class="scard__media">
+                    <img src={x.image.src} alt={copy === 1 ? x.image.alt : ''} loading="lazy" decoding="async" draggable="false" />
+                    <span class="scard__cap">{x.title}</span>
+                  </div>
+                  <div class="scard__body">
+                    <p class="scard__tag">{x.tagline}</p>
+                    <p class="scard__text">{x.text}</p>
+                    <details class="lf">
+                      <summary>Learning focus</summary>
+                      <FocusMap focus={x.focus} heading="" stack />
+                    </details>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Endless auto-scroll: three copies of the cards sit side by side and we only ever
+  // show the middle "window" [h, 2h), jumping by one copy-width when we leave it.
+  const vp = document.querySelector<HTMLElement>('[data-rail]');
+  if (vp) {
+    const track = vp.querySelector<HTMLElement>('.rail__track')!;
+    const sets = Array.from(track.querySelectorAll<HTMLElement>('.rail__set'));
+    const cards = Array.from(sets[1].querySelectorAll<HTMLElement>('.scard'));
+    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.rails .pill-row'));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SPEED = 0.04; // px per ms
+    let pos = 0, last = 0, hold = 0, paused = false, drag = false, sx = 0, sl = 0, active = 0;
+
+    const half = () => sets[1].offsetLeft - sets[0].offsetLeft;
+
+    function markActive(p: number) {
+      const h = half();
+      let best = 0, bestD = Infinity;
+      cards.forEach((c, i) => {
+        const d = Math.abs(c.offsetLeft - p);
+        const dd = Math.min(d, h - d);
+        if (dd < bestD) { bestD = dd; best = i; }
+      });
+      if (best === active) return;
+      active = best;
+      pills.forEach((b, i) => {
+        b.classList.toggle('is-on', i === best);
+        if (i === best) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+    }
+
+    function tick(t: number) {
+      const dt = Math.min(t - last, 50);
+      last = t;
+      const h = half();
+      const open = !!vp!.querySelector('details[open]');
+      if (Math.abs(vp!.scrollLeft - pos) > 2 || drag || t < hold) pos = vp!.scrollLeft;
+      else if (!paused && !open && !reduce) pos += SPEED * dt;
+      if (h > 0) {
+        if (pos >= 2 * h) pos -= h;
+        else if (pos < h) pos += h;
+      }
+      if (Math.abs(vp!.scrollLeft - pos) > 0.5) vp!.scrollLeft = pos;
+      if (h > 0) markActive(pos - h);
+      requestAnimationFrame(tick);
+    }
+
+    vp.addEventListener('mouseenter', () => (paused = true));
+    vp.addEventListener('mouseleave', () => (paused = false));
+    vp.addEventListener('focusin', () => (paused = true));
+    vp.addEventListener('focusout', () => (paused = false));
+    vp.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || (e.target as HTMLElement).closest('summary')) return;
+      drag = true; sx = e.clientX; sl = vp.scrollLeft; vp.classList.add('is-drag');
+    });
+    window.addEventListener('pointermove', (e) => { if (drag) vp.scrollLeft = sl - (e.clientX - sx); });
+    window.addEventListener('pointerup', () => { drag = false; vp.classList.remove('is-drag'); });
+    vp.addEventListener('touchstart', () => (paused = true), { passive: true });
+    vp.addEventListener('touchend', () => setTimeout(() => (paused = false), 1500), { passive: true });
+
+    const goTo = (left: number) => {
+      hold = performance.now() + 1200;
+      vp.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    document.querySelectorAll<HTMLButtonElement>('.rails .arrow').forEach((a) =>
+      a.addEventListener('click', () => {
+        const step = (cards[1]?.offsetLeft ?? 364) - (cards[0]?.offsetLeft ?? 0);
+        goTo(vp.scrollLeft + Number(a.dataset.dir) * step);
+      }),
+    );
+    pills.forEach((b) =>
+      b.addEventListener('click', () => {
+        const card = cards[Number(b.dataset.i)];
+        if (card) goTo(sets[1].offsetLeft + card.offsetLeft);
+      }),
+    );
+
+    requestAnimationFrame((t) => {
+      last = t;
+      pos = half();
+      vp.scrollLeft = pos;
+      requestAnimationFrame(tick);
+    });
+  }
+</script>
+
+<style>
+  .rails__grid { display: grid; gap: 1.5rem; align-items: stretch; }
+
+  /* left panel */
+  .panel { background: var(--ink); color: var(--white); border-top: 6px solid var(--yellow); padding: clamp(1.5rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 1.4rem; }
+  .panel__title { font-size: var(--step-2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+  .pills { display: grid; gap: 0.6rem; }
+  .pill-row {
+    width: 100%; display: flex; align-items: center; gap: 0.8rem; text-align: left; font: inherit; font-weight: 700; line-height: 1.2; color: inherit;
+    padding: 0.55rem 1.1rem 0.55rem 0.55rem; border-radius: 99px; border: 1.5px solid var(--line-on-ink); background: transparent; cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pill-row:hover { background: rgba(255, 255, 255, 0.08); }
+  .pill-row:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+  .pill-row__n { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font-weight: 800; transition: background-color 0.2s, color 0.2s; }
+  .pill-row.is-on { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  .pill-row.is-on .pill-row__n { background: var(--ink); color: var(--yellow); }
+  .rail-bar { display: flex; gap: 0.6rem; margin-top: auto; }
+  .arrow { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--white); background: transparent; color: var(--white); font-size: 1.1rem; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+  .arrow:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  .arrow:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+  /* right rail */
+  .rail { min-width: 0; overflow-x: auto; scrollbar-width: none; cursor: grab; padding-block: 0.25rem;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 3%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent 0, #000 3%, #000 94%, transparent); }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+  .rail.is-drag { cursor: grabbing; user-select: none; }
+  .rail__track { display: flex; width: max-content; height: 100%; position: relative; }
+  .rail__set { display: flex; gap: 1.25rem; padding-right: 1.25rem; position: relative; }
+
+  .scard { flex: 0 0 min(21rem, 80vw); display: flex; flex-direction: column; background: var(--white); border-top: 6px solid var(--yellow); }
+  .scard__media { position: relative; aspect-ratio: 4 / 3; background: var(--ink-deep); overflow: hidden; }
+  .scard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .scard__cap { position: absolute; left: 0.9rem; bottom: 0.9rem; max-width: calc(100% - 1.8rem); padding: 0.4rem 1rem; border-radius: 99px; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: var(--step--1); line-height: 1.25; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+  .scard__body { flex: 1; display: flex; flex-direction: column; padding: 1.4rem 1.5rem 1.5rem; }
+  .scard__tag { font-weight: 700; font-size: var(--step-0); line-height: 1.3; letter-spacing: -0.01em; }
+  .scard__text { margin-top: 0.6rem; font-size: var(--step--1); color: var(--mute); }
+
+  .lf { margin-top: auto; padding-top: 1.1rem; }
+  .lf summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-weight: 700; font-size: var(--step--1); }
+  .lf summary::-webkit-details-marker { display: none; }
+  .lf summary::before { content: '+'; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--yellow); color: var(--ink); font-weight: 800; line-height: 1; }
+  .lf[open] summary::before { content: '–'; }
+  .lf summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  @media (min-width: 62rem) {
+    .rails__grid { grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr); }
+  }
+  @media (max-width: 61.99rem) {
+    .pill-row { font-size: var(--step-0); }
+  }
+</style>

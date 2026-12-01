@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import ProgramSection from '../components/ProgramSection.astro';
 import ProgramGrid from '../components/ProgramGrid.astro';
+import Mosaic from '../components/Mosaic.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { corporatePage as c } from '../data/pages';
 ---
@@ -12,11 +13,13 @@ import { corporatePage as c } from '../data/pages';
 
   {
     c.programmes.map((p, i) => (
-      <ProgramSection id={p.id} title={p.title} tagline={p.tagline} intro={[p.text]} focus={p.focus} tone={i % 2 === 0 ? 'white' : 'paper'} />
+      <ProgramSection id={p.id} title={p.title} tagline={p.tagline} intro={[p.text]} focus={p.focus} image={{ ...p.image, tone: 'photo' }} tone={i % 2 === 0 ? 'white' : 'paper'} />
     ))
   }
 
-  <ProgramGrid id="experiences" title={c.experiences.title} intro={c.experiences.intro} items={c.experiences.items} tone="white" focusHeading="Focus" />
+  <ProgramGrid id="experiences" title={c.experiences.title} intro={c.experiences.intro} items={c.experiences.items} tone="white" focusHeading="Focus">
+    <div slot="media"><Mosaic images={c.experiences.gallery} label="Team experiences" /></div>
+  </ProgramGrid>
 
   <section class="section on-yellow" aria-labelledby="debrief-title">
     <div class="wrap debrief">

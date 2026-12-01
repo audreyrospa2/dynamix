@@ -23,6 +23,7 @@ const { id, title, intro = [], items, tone = 'paper', focusHeading } = Astro.pro
         </div>
       )
     }
+    {Astro.slots.has('media') && <div class="grid__media"><slot name="media" /></div>}
     <ul class="grid__list">
       {
         items.map((it) => (
@@ -40,6 +41,7 @@ const { id, title, intro = [], items, tone = 'paper', focusHeading } = Astro.pro
 
 <style>
   .grid__head { display: grid; gap: 1.25rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .grid__media { margin-bottom: clamp(2rem, 4vw, 3rem); }
   .grid__list { display: grid; gap: 1.25rem; }
   .card { background: var(--white); padding: clamp(1.5rem, 3vw, 2.25rem); border-top: 6px solid var(--yellow); }
   .on-white .card { background: var(--paper); }

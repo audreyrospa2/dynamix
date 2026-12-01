@@ -10,8 +10,9 @@ interface Props {
   lead?: string;
   stages?: Stage[];
   footnote?: string;
+  image?: { src: string; alt: string };
 }
-const { cta = true, title = home.title, intro = home.intro, lead = home.lead, stages = home.stages, footnote = home.footnote } = Astro.props;
+const { cta = true, title = home.title, intro = home.intro, lead = home.lead, stages = home.stages, footnote = home.footnote, image } = Astro.props;
 const label = (i: Item) => (typeof i === 'string' ? i : i.label);
 const text = (i: Item) => (typeof i === 'string' ? '' : i.text ?? '');
 ---
@@ -25,6 +26,16 @@ const text = (i: Item) => (typeof i === 'string' ? '' : i.text ?? '');
           {intro && <p>{intro}</p>}
           {lead && <p class="fw__lead">{lead}</p>}
         </div>
+      )
+    }
+    {
+      image && (
+        <figure class="fw__figure">
+          <a href={image.src} target="_blank" rel="noopener" aria-label="Open the framework diagram full size in a new tab">
+            <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>Tap or click the diagram to view it full size.</figcaption>
+        </figure>
       )
     }
     <ol class="fw__stages">
@@ -73,6 +84,10 @@ const text = (i: Item) => (typeof i === 'string' ? '' : i.text ?? '');
   .fw__text { color: var(--mute-on-ink); }
   .fw__stage--last .fw__items li { border-color: rgba(48, 48, 51, 0.28); }
   .fw__stage--last .fw__text { color: var(--ink); }
+  .fw__figure { margin: 0 0 clamp(2.5rem, 6vw, 4.5rem); background: var(--white); color: var(--ink); border-top: 6px solid var(--yellow); padding: clamp(0.75rem, 2vw, 1.5rem); }
+  .fw__figure a { display: block; cursor: zoom-in; }
+  .fw__figure img { display: block; width: 100%; height: auto; }
+  .fw__figure figcaption { margin-top: 0.75rem; font-size: var(--step--1); color: var(--mute); text-align: center; }
   .fw__footnote { margin-bottom: 2rem; max-width: 62ch; color: var(--mute-on-ink); font-size: var(--step--1); }
   @media (min-width: 62rem) {
     /* A rising staircase: each stage starts higher than the one before it. */

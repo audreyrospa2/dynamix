@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import ProgramGrid from '../components/ProgramGrid.astro';
+import SessionRail from '../components/SessionRail.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { wellnessPage as c } from '../data/pages';
 
@@ -11,7 +11,7 @@ const items = c.items.map((i) => ({ ...i, focus: [...i.focus, c.outcome] as [str
 <BaseLayout title={c.seo.title} description={c.seo.description}>
   <PageHero title={c.hero.title} lead={c.hero.lead} body={c.hero.body} figure={c.hero.figure} />
 
-  <ProgramGrid id="sessions" items={items} tone="paper" />
+  <SessionRail id="sessions" title={c.sessionsTitle} items={items} />
 
   <section class="section on-white" aria-label="Planning and care">
     <div class="wrap notes">

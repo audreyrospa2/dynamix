@@ -1,0 +1,56 @@
+---
+// A photo mosaic: one large image plus up to four smaller ones (desktop), tidy 2-column grid on phones.
+// Photos are cropped with object-fit: cover, so any shape works. They are shown in black and white
+// (matching the other workshop photos) and reveal their colour on hover; use tone="colour" to keep colour.
+interface Img { src: string; alt: string }
+interface Props { images: Img[]; label?: string; tone?: 'grey' | 'colour' }
+const { images, label, tone = 'grey' } = Astro.props;
+const shown = images.slice(0, 5);
+---
+
+<div class:list={['mosaic', `mosaic--${shown.length}`, `mosaic--${tone}`]} role="group" aria-label={label}>
+  {
+    shown.map((im) => (
+      <figure class="mosaic__item">
+        <img src={im.src} alt={im.alt} loading="lazy" decoding="async" />
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .mosaic { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(9rem, 28vw, 13rem); }
+  .mosaic__item { position: relative; margin: 0; overflow: hidden; background: var(--ink-deep); }
+  .mosaic__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mosaic--grey img { filter: grayscale(1) contrast(1.05); }
+  .mosaic__item:hover img { filter: none; transform: scale(1.04); }
+  /* small yellow tab: the Dynamix touch on the lead photo */
+  .mosaic__item:first-child::after { content: ''; position: absolute; z-index: 1; left: 0; bottom: 0; width: 3.5rem; height: 0.55rem; background: var(--yellow); }
+
+  /* phones: lead photo spans the full width and two rows; an odd photo out spans the row */
+  .mosaic__item:first-child { grid-column: 1 / -1; grid-row: span 2; }
+  .mosaic--4 .mosaic__item:last-child,
+  .mosaic--2 .mosaic__item:last-child { grid-column: 1 / -1; }
+  .mosaic--1 .mosaic__item { grid-row: span 1; }
+
+  @media (min-width: 52rem) {
+    .mosaic { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(9rem, 15vw, 14rem); gap: 1rem; }
+    .mosaic__item:first-child, .mosaic__item { grid-column: auto; grid-row: auto; }
+    .mosaic--4 .mosaic__item:last-child, .mosaic--2 .mosaic__item:last-child { grid-column: auto; }
+
+    .mosaic--5 .mosaic__item:nth-child(1), .mosaic--4 .mosaic__item:nth-child(1), .mosaic--3 .mosaic__item:nth-child(1) { grid-column: 1 / 7; grid-row: 1 / 3; }
+    .mosaic--5 .mosaic__item:nth-child(2) { grid-column: 7 / 10; grid-row: 1; }
+    .mosaic--5 .mosaic__item:nth-child(3) { grid-column: 10 / 13; grid-row: 1; }
+    .mosaic--5 .mosaic__item:nth-child(4) { grid-column: 7 / 10; grid-row: 2; }
+    .mosaic--5 .mosaic__item:nth-child(5) { grid-column: 10 / 13; grid-row: 2; }
+    .mosaic--4 .mosaic__item:nth-child(2) { grid-column: 7 / 13; grid-row: 1; }
+    .mosaic--4 .mosaic__item:nth-child(3) { grid-column: 7 / 10; grid-row: 2; }
+    .mosaic--4 .mosaic__item:nth-child(4) { grid-column: 10 / 13; grid-row: 2; }
+    .mosaic--3 .mosaic__item:nth-child(2) { grid-column: 7 / 13; grid-row: 1; }
+    .mosaic--3 .mosaic__item:nth-child(3) { grid-column: 7 / 13; grid-row: 2; }
+    .mosaic--2 .mosaic__item:nth-child(1) { grid-column: 1 / 8; grid-row: 1 / 3; }
+    .mosaic--2 .mosaic__item:nth-child(2) { grid-column: 8 / 13; grid-row: 1 / 3; }
+    .mosaic--1 .mosaic__item { grid-column: 1 / -1; grid-row: 1 / 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mosaic__item img { transition: none; } .mosaic__item:hover img { transform: none; } }
+</style>

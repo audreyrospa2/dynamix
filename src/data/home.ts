@@ -135,13 +135,13 @@ export const workshops = {
 export const wellness = {
   title: 'Workplace Wellness: Make Room for the People Carrying the Workload.',
   body: [
-    'Bring a purposeful pause into the working day with lunch-break yoga, breathing, gong relaxation, sand art or pastel art.',
+    'Bring a purposeful pause into the working day with lunch-break yoga, breathing, gong relaxation, sand art or diverse art.',
     'Create space for movement, reflection and expression without pressure to perform or share personal experiences.',
     'Use choice-based practice and reflection to explore Self-Awareness and Self-Management, supporting Adaptability, Creativity or Communication according to the session.',
     'Aim to support Engagement and the conditions for High Performance. These are non-clinical wellbeing experiences, not mental-health treatment.',
   ],
   cta: { label: 'Explore Lunch-Break Wellness', href: routes.wellness },
-  image: { src: '/images/photos/wellness-session.webp', alt: 'A team smiling together at a pastel art session', w: 1400, h: 788 },
+  image: { src: '/images/photos/wellness-session.webp', alt: 'A team smiling together at an art session', w: 1400, h: 788 },
 };
 
 export const teamBuilding = {

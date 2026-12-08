@@ -81,7 +81,7 @@ export const connection = {
     'Use shared challenges, different perspectives and facilitated reflection to practise Communication and Collaboration, drawing on Social Awareness and Self-Management.',
     'Aim to support Engagement and Cross-functional Collaboration—not promise that one workshop can change an entire culture.',
   ],
-  image: { src: '/images/photos/team-conversation.webp', alt: 'Colleagues sitting in a circle on the floor, talking together', w: 1200, h: 899 },
+  image: { src: '/images/photos/8.png', alt: 'Colleagues sitting in a circle on the floor, talking together', w: 1200, h: 899 },
 };
 
 export const workshops = {

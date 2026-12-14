@@ -81,7 +81,7 @@ export const connection = {
     'Use shared challenges, different perspectives and facilitated reflection to practise Communication and Collaboration, drawing on Social Awareness and Self-Management.',
     'Aim to support Engagement and Cross-functional Collaboration—not promise that one workshop can change an entire culture.',
   ],
-  image: { src: '/images/photos/8.png', alt: 'Colleagues sitting in a circle on the floor, talking together', w: 1200, h: 899 },
+  image: { src: '/images/photos/8.webp', alt: 'Colleagues sitting in a circle on the floor, talking together', w: 1200, h: 899 },
 };
 
 export const workshops = {
@@ -113,7 +113,7 @@ export const workshops = {
         'Introductory implementation coordination—not an engineering qualification.',
       ],
       cta: { label: 'Equip HR for AI Implementation', href: routes.fde },
-      image: { src: '/images/photos/workshop-fde.webp', alt: 'People gathered around a hands-on outdoor activity', w: 1200, h: 900 },
+      image: { src: '/images/photos/9.webp', alt: 'Participants around workshop tables with a presentation on screen', w: 1600, h: 900 },
       tone: 'photo',
     },
     {
@@ -153,7 +153,7 @@ export const teamBuilding = {
     'Practise a different approach through feedback, reflection and another attempt—with a specific behaviour to test at work.',
   ],
   cta: { label: 'Plan Your Team’s Training', href: routes.corporateTraining },
-  image: { src: '/images/photos/team-activity.webp', alt: 'A team working together on a building challenge', w: 1200, h: 1800 },
+  image: { src: '/images/photos/6.webp', alt: 'Colleagues holding strings together on a checkered floor', w: 1600, h: 900 },
 };
 
 export const approach = {

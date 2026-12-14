@@ -30,9 +30,8 @@ import { clientGroups } from '../../data/clients';
   .clients__logos { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.25rem; }
   .clients__logos img {
     width: auto; height: auto; max-height: 3.1rem; max-width: 9rem; object-fit: contain;
-    mix-blend-mode: multiply; filter: grayscale(1); opacity: 0.8; transition: filter 0.2s, opacity 0.2s;
+    mix-blend-mode: multiply;
   }
-  .clients__logos li:hover img { filter: none; opacity: 1; }
   @media (min-width: 62rem) {
     .clients__group { grid-template-columns: 14rem 1fr; gap: 2rem; align-items: start; }
     .clients__label { padding-top: 0.5rem; }

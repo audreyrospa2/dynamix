@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Intro from '../components/Intro.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Stats from '../components/home/Stats.astro';
+import Team from '../components/Team.astro';
 import Clients from '../components/home/Clients.astro';
 import { about as c } from '../data/pages';
 ---
@@ -34,6 +35,7 @@ import { about as c } from '../data/pages';
   </section>
 
   <Stats />
+  <Team {...c.team} />
   <Clients />
 
   <CtaBand title={c.start.title} text={c.start.text} cta={c.start.cta} />

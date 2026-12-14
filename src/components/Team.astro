@@ -1,0 +1,63 @@
+---
+// "Our team": the Dynamix trainers and facilitators, shown as a wall of colour portraits.
+import { trainerPhotos, facilitatorPhotos } from '../data/team';
+
+interface Props {
+  title: string;
+  lead: string;
+  trainersLabel: string;
+  facilitatorsLabel: string;
+}
+const { title, lead, trainersLabel, facilitatorsLabel } = Astro.props;
+const groups = [
+  { label: trainersLabel, photos: trainerPhotos, size: 'lg' },
+  { label: facilitatorsLabel, photos: facilitatorPhotos, size: 'sm' },
+];
+---
+
+<section class="section on-paper" id="our-team" aria-labelledby="team-title">
+  <div class="wrap team">
+    <div class="team__head">
+      <h2 id="team-title" class="h2">{title}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+
+    <div class="team__groups">
+      {
+        groups.map((g) => (
+          <div class="team__group">
+            <h3 class="team__label"><span class="mark" aria-hidden="true"></span>{g.label}</h3>
+            <ul class={`team__faces team__faces--${g.size}`}>
+              {g.photos.map((src) => (
+                <li><img src={src} width="360" height="360" alt="" loading="lazy" decoding="async" /></li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .team { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+  .team__head { display: grid; gap: 1.25rem; align-content: start; }
+  .team__groups { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+  .team__label { display: flex; align-items: center; gap: 0.75rem; font-size: var(--step-1); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 1.1rem; }
+  /* seven faces per row, so 14 and 21 portraits both fill complete rows */
+  .team__faces { display: flex; flex-wrap: wrap; gap: 0.6rem; --d: 4.25rem; max-width: calc(7 * var(--d) + 6 * 0.6rem); }
+  .team__faces--lg { --d: clamp(4.5rem, 9vw, 6rem); }
+  .team__faces--sm { --d: clamp(3.75rem, 7.5vw, 4.75rem); }
+  .team__faces li { width: var(--d); height: var(--d); }
+  .team__faces img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    border: 3px solid var(--white); box-shadow: 0 0 0 0 var(--yellow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .team__faces li:hover img { transform: scale(1.08); box-shadow: 0 0 0 3px var(--yellow); }
+  @media (min-width: 62rem) {
+    .team { grid-template-columns: 4fr 8fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+    .team__head { position: sticky; top: calc(var(--header-h) + 2rem); }
+  }
+  @media (prefers-reduced-motion: reduce) { .team__faces img { transition: none; } .team__faces li:hover img { transform: none; } }
+</style>

@@ -38,6 +38,12 @@ export const about = {
     ],
     image: { src: '/images/photos/about-team.webp', alt: 'Three colleagues leaping together above a still lake', w: 1200, h: 1606 },
   },
+  team: {
+    title: 'Our team',
+    lead: 'The trainers and facilitators who bring each programme to life, at your office or an agreed venue.',
+    trainersLabel: 'Trainers',
+    facilitatorsLabel: 'Facilitators',
+  },
   start: {
     title: 'Start Small. Keep Learning.',
     text: 'Start with a short workshop. Choose half-day or full-day training for deeper practice, or a tailored journey of three months or more for application and coaching.',
@@ -117,7 +123,7 @@ export const workshopsPage = {
       boundary:
         'This is not an engineering qualification. Coding, integration and production deployment require additional technical competence; a demonstration or prototype is not a production-ready solution.',
       cta: { label: 'Prepare HR to Support AI Implementation', href: contactAbout(programmes.fde) },
-      image: { src: '/images/photos/workshop-fde.webp', alt: 'People gathered around a hands-on outdoor activity', w: 1200, h: 900, tone: 'photo' },
+      image: { src: '/images/photos/9.webp', alt: 'Participants around workshop tables with a presentation on screen', w: 1600, h: 900, tone: 'photo' },
     },
   ],
 };
@@ -144,42 +150,42 @@ export const wellnessPage = {
   items: [
     {
       title: 'Desk Reset Yoga',
-      image: { src: '/images/photos/1.png', alt: 'A yoga and back-posture session' },
+      image: { src: '/images/photos/1.webp', alt: 'A yoga and back-posture session' },
       tagline: 'Step away from the screen. Notice your body.',
       text: 'Explore breathing, posture awareness and gentle stretches, adapted to individual comfort. Take away simple movement reminders for work breaks.',
       focus: ['Self-Awareness, Self-Management', 'choice-based movement and reflection', 'Adaptability'],
     },
     {
       title: 'Recharging Gong Spa',
-      image: { src: '/images/photos/7.png', alt: 'A gong sound relaxation session' },
+      image: { src: '/images/photos/7.webp', alt: 'A gong sound relaxation session' },
       tagline: 'Give yourself permission to pause.',
       text: 'A guided sound-based relaxation experience with gong and complementary instruments. Optional rainbow-card prompts invite reflection on feelings and needs; choose one small act of self-care.',
       focus: ['Self-Awareness, Resilience', 'attentive listening, optional reflection and a small habit', 'Adaptability'],
     },
     {
       title: 'Breathe & Reset',
-      image: { src: '/images/photos/13.png', alt: 'Participants resting on mats in a breathing session' },
+      image: { src: '/images/photos/13.webp', alt: 'Participants resting on mats in a breathing session' },
       tagline: 'Create a little space before your next response.',
       text: 'Explore guided breathing, body awareness and quiet reflection. Notice signals of pressure and try a short reset before a meeting or between tasks.',
       focus: ['Self-Awareness, Self-Management', 'guided practice and reflection', 'Adaptability, Communication'],
     },
     {
       title: 'Mindful Energys',
-      image: { src: '/images/photos/14.png', alt: 'Participants sitting together in a mindfulness session' },
+      image: { src: '/images/photos/14.webp', alt: 'Participants sitting together in a mindfulness session' },
       tagline: 'Notice what you bring into the conversation.',
       text: 'Explore how thoughts, emotions and language shape experience and interaction. Guided activities and an optional Reiki experience support personal reflection and one intentional change to practise.',
       focus: ['Self-Awareness, Self-Management', 'optional activities, reflection and habit practice', 'Communication, Adaptability'],
     },
     {
       title: 'Sand Art Workshop',
-      image: { src: '/images/photos/15.png', alt: 'Sand art creations' },
+      image: { src: '/images/photos/15.webp', alt: 'Sand art creations' },
       tagline: 'Let the picture change. See what you notice.',
       text: 'Explore patterns and images through guided sand art. Reflect on your response when a creation takes an unexpected direction. No art experience needed.',
       focus: ['Self-Awareness, Situational Awareness', 'creative exploration and reflection', 'Creativity, Adaptability'],
     },
     {
       title: 'Diverse Art Workshop',
-      image: { src: '/images/photos/12.png', alt: 'Colourful artworks from an art workshop' },
+      image: { src: '/images/photos/12.webp', alt: 'Colourful artworks from an art workshop' },
       tagline: 'Less perfection. More expression.',
       text: 'Explore colour and imagery, focusing on the process rather than a perfect picture. Share your artwork’s meaning if you choose, and listen to other interpretations. No art experience needed.',
       focus: ['Self-Awareness, Motivation', 'creative choice, optional sharing and reflection', 'Creativity, Communication'],
@@ -215,7 +221,7 @@ export const corporatePage = {
   programmes: [
     {
       id: 'team-building',
-      image: { src: '/images/photos/3.png', alt: 'Team challenges: a floor-grid game and a tower-building activity' },
+      image: { src: '/images/photos/3.webp', alt: 'Team challenges: a floor-grid game and a tower-building activity' },
       title: 'Team Building & Collaboration',
       tagline: 'Move from individual effort to shared responsibility.',
       text: 'Explore trust, roles and shared goals. Practise sharing information and coordinating across differences.',
@@ -228,7 +234,7 @@ export const corporatePage = {
     },
     {
       id: 'communication-skills',
-      image: { src: '/images/photos/4.png', alt: 'A facilitator with a microphone speaking to a group' },
+      image: { src: '/images/photos/4.webp', alt: 'A facilitator with a microphone speaking to a group' },
       title: 'Communication Skills Training',
       tagline: 'Being clear is not the same as being understood.',
       text: 'Practise listening, clarifying expectations and checking understanding. Explore how assumptions and emotions shape difficult conversations.',
@@ -241,7 +247,7 @@ export const corporatePage = {
     },
     {
       id: 'change-management',
-      image: { src: '/images/photos/18.png', alt: 'A facilitator speaking to a team seated around her' },
+      image: { src: '/images/photos/18.webp', alt: 'A facilitator speaking to a team seated around her' },
       title: 'Change Management & Adaptability',
       tagline: 'When the plan changes, how does your team respond?',
       text: 'Practise communicating uncertainty, updating assumptions and adjusting plans without losing sight of responsibilities.',
@@ -256,11 +262,11 @@ export const corporatePage = {
   experiences: {
     title: 'Experiences That Open the Conversation',
     gallery: [
-      { src: '/images/photos/17.png', alt: 'A large team seated in a circle on the floor' },
-      { src: '/images/photos/6.png', alt: 'Colleagues holding strings together on a checkered floor' },
-      { src: '/images/photos/8.png', alt: 'A group seated in a circle for a debrief conversation' },
-      { src: '/images/photos/19.png', alt: 'A facilitator guiding participants at a workshop table' },
-      { src: '/images/photos/9.png', alt: 'Participants in a workshop with a presentation on screen' },
+      { src: '/images/photos/17.webp', alt: 'A large team seated in a circle on the floor' },
+      { src: '/images/photos/6.webp', alt: 'Colleagues holding strings together on a checkered floor' },
+      { src: '/images/photos/8.webp', alt: 'A group seated in a circle for a debrief conversation' },
+      { src: '/images/photos/19.webp', alt: 'A facilitator guiding participants at a workshop table' },
+      { src: '/images/photos/9.webp', alt: 'Participants in a workshop with a presentation on screen' },
     ],
     intro: [
       'Activities sit within these programmes, with feedback and re-try opportunities as appropriate. Maps follow <strong>Foundations → Development Experience → Applied Capabilities → intended Business Outcomes</strong>.',
@@ -350,10 +356,10 @@ export const facilitationPage = {
     format: 'Half-day or full-day workshops, with extended practice and coaching available through a tailored programme.',
   },
   gallery: [
-    { src: '/images/photos/11.png', alt: 'A facilitator speaking to participants' },
-    { src: '/images/photos/10.png', alt: 'A large group standing in a circle' },
-    { src: '/images/photos/2.png', alt: 'Participants raising their hands in a training room' },
-    { src: '/images/photos/5.png', alt: 'A large group seated in a circle during a team session' },
+    { src: '/images/photos/11.webp', alt: 'A facilitator speaking to participants' },
+    { src: '/images/photos/10.webp', alt: 'A large group standing in a circle' },
+    { src: '/images/photos/2.webp', alt: 'Participants raising their hands in a training room' },
+    { src: '/images/photos/5.webp', alt: 'A large group seated in a circle during a team session' },
   ],
   cta: { label: 'Bring an Internal Training Topic to Life', href: contactAbout(programmes.facilitationTraining) },
 };
@@ -377,7 +383,7 @@ export const tailored = {
   items: [
     {
       id: 'ngo-coaching',
-      image: { src: '/images/photos/16.png', alt: 'Four colleagues in a small-group coaching conversation' },
+      image: { src: '/images/photos/16.webp', alt: 'Four colleagues in a small-group coaching conversation' },
       title: 'NGO Coaching & Team Development',
       tagline: 'Care for the people behind the mission.',
       intro: [
@@ -392,7 +398,7 @@ export const tailored = {
     },
     {
       id: 'leadership-transition',
-      image: { src: '/images/photos/20.png', alt: 'A facilitator presenting an Ikigai diagram on screen' },
+      image: { src: '/images/photos/20.webp', alt: 'A facilitator presenting an Ikigai diagram on screen' },
       title: 'Leadership Transition Programme',
       tagline: 'Doing the work well is not the same as leading others well.',
       intro: [

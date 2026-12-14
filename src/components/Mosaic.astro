@@ -1,10 +1,9 @@
 ---
 // A photo mosaic: one large image plus up to four smaller ones (desktop), tidy 2-column grid on phones.
-// Photos are cropped with object-fit: cover, so any shape works. They are shown in black and white
-// (matching the other workshop photos) and reveal their colour on hover; use tone="colour" to keep colour.
+// Photos are cropped with object-fit: cover, so any shape works. They are shown in full colour.
 interface Img { src: string; alt: string }
 interface Props { images: Img[]; label?: string; tone?: 'grey' | 'colour' }
-const { images, label, tone = 'grey' } = Astro.props;
+const { images, label, tone = 'colour' } = Astro.props;
 const shown = images.slice(0, 5);
 ---
 
@@ -22,8 +21,7 @@ const shown = images.slice(0, 5);
   .mosaic { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(9rem, 28vw, 13rem); }
   .mosaic__item { position: relative; margin: 0; overflow: hidden; background: var(--ink-deep); }
   .mosaic__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-  .mosaic--grey img { filter: grayscale(1) contrast(1.05); }
-  .mosaic__item:hover img { filter: none; transform: scale(1.04); }
+  .mosaic__item:hover img { transform: scale(1.04); }
   /* small yellow tab: the Dynamix touch on the lead photo */
   .mosaic__item:first-child::after { content: ''; position: absolute; z-index: 1; left: 0; bottom: 0; width: 3.5rem; height: 0.55rem; background: var(--yellow); }
 

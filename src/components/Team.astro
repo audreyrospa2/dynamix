@@ -1,18 +1,16 @@
 ---
-// "Our team": the Dynamix trainers and facilitators, shown as a wall of colour portraits.
-import { trainerPhotos, facilitatorPhotos } from '../data/team';
-
+// "Our team": Trainers & Facilitators as one group. Each portrait reacts on hover and, when clicked,
+// opens a profile card (name, role, introduction). Profiles live in pages.ts (about.team.members).
+interface Member { src: string; name: string; role: string; intro: string }
 interface Props {
   title: string;
   lead: string;
-  trainersLabel: string;
-  facilitatorsLabel: string;
+  hint?: string;
+  label: string;
+  cta?: { label: string; href: string };
+  members: Member[];
 }
-const { title, lead, trainersLabel, facilitatorsLabel } = Astro.props;
-const groups = [
-  { label: trainersLabel, photos: trainerPhotos, size: 'lg' },
-  { label: facilitatorsLabel, photos: facilitatorPhotos, size: 'sm' },
-];
+const { title, lead, hint, label, cta, members } = Astro.props;
 ---
 
 <section class="section on-paper" id="our-team" aria-labelledby="team-title">
@@ -22,42 +20,88 @@ const groups = [
       <p class="lead">{lead}</p>
     </div>
 
-    <div class="team__groups">
-      {
-        groups.map((g) => (
-          <div class="team__group">
-            <h3 class="team__label"><span class="mark" aria-hidden="true"></span>{g.label}</h3>
-            <ul class={`team__faces team__faces--${g.size}`}>
-              {g.photos.map((src) => (
-                <li><img src={src} width="360" height="360" alt="" loading="lazy" decoding="async" /></li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+    <div class="team__body">
+      <h3 class="team__label"><span class="mark" aria-hidden="true"></span>{label}</h3>
+      <ul class="faces" aria-label={label}>
+        {
+          members.map((m, i) => (
+            <li>
+              <button type="button" class="face" data-profile={`profile-${i}`} aria-haspopup="dialog" aria-label={`${m.role}: ${m.name}. Open profile`}>
+                <img src={m.src} width="360" height="360" alt="" loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      {hint && <p class="team__hint">{hint}</p>}
     </div>
   </div>
+
+  {
+    members.map((m, i) => (
+      <dialog class="profile" id={`profile-${i}`} aria-labelledby={`profile-${i}-name`}>
+        <form method="dialog" class="profile__close-form">
+          <button class="profile__close" aria-label="Close profile"><span aria-hidden="true"></span></button>
+        </form>
+        <img class="profile__photo" src={m.src} width="360" height="360" alt={`${m.name}, ${m.role}`} />
+        <div class="profile__text">
+          <p class="profile__role">{m.role}</p>
+          <h3 class="profile__name" id={`profile-${i}-name`}>{m.name}</h3>
+          <p class="profile__intro">{m.intro}</p>
+          {cta && <a class="btn btn--yellow profile__cta" href={cta.href}>{cta.label}</a>}
+        </div>
+      </dialog>
+    ))
+  }
 </section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-profile]').forEach((btn) => {
+    const dialog = document.getElementById(btn.dataset.profile!) as HTMLDialogElement | null;
+    if (!dialog) return;
+    btn.addEventListener('click', () => dialog.showModal());
+    // click on the dim backdrop closes the card
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => btn.focus());
+  });
+</script>
 
 <style>
   .team { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
   .team__head { display: grid; gap: 1.25rem; align-content: start; }
-  .team__groups { display: grid; gap: clamp(2rem, 4vw, 3rem); }
-  .team__label { display: flex; align-items: center; gap: 0.75rem; font-size: var(--step-1); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 1.1rem; }
-  /* seven faces per row, so 14 and 21 portraits both fill complete rows */
-  .team__faces { display: flex; flex-wrap: wrap; gap: 0.6rem; --d: 4.25rem; max-width: calc(7 * var(--d) + 6 * 0.6rem); }
-  .team__faces--lg { --d: clamp(4.5rem, 9vw, 6rem); }
-  .team__faces--sm { --d: clamp(3.75rem, 7.5vw, 4.75rem); }
-  .team__faces li { width: var(--d); height: var(--d); }
-  .team__faces img {
-    width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  .team__body { border-top: 2px solid var(--ink); padding-top: 1.5rem; }
+  .team__label { display: flex; align-items: center; gap: 0.75rem; font-size: var(--step-2); font-weight: 750; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 1.5rem; }
+  .team__hint { margin-top: 1.25rem; font-size: var(--step--1); color: var(--mute); }
+
+  .faces { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+  .face { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+  .face img {
+    display: block; width: clamp(7rem, 24vw, 10rem); height: clamp(7rem, 24vw, 10rem); object-fit: cover; border-radius: 50%;
     border: 3px solid var(--white); box-shadow: 0 0 0 0 var(--yellow);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
   }
-  .team__faces li:hover img { transform: scale(1.08); box-shadow: 0 0 0 3px var(--yellow); }
+  .face:hover img, .face:focus-visible img { transform: scale(1.08); box-shadow: 0 0 0 4px var(--yellow); }
+  .face:focus-visible { outline: none; }
+
+  /* profile card */
+  .profile { width: min(36rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 0; border: 0; border-top: 6px solid var(--yellow); background: var(--white); color: var(--ink); overflow: auto; }
+  .profile::backdrop { background: rgba(35, 35, 38, 0.65); }
+  .profile[open] { display: grid; animation: profile-in 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+  .profile__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; }
+  .profile__text { padding: clamp(1.25rem, 4vw, 2rem); display: grid; gap: 0.6rem; justify-items: start; }
+  .profile__role { font-size: var(--step--1); font-weight: 650; color: var(--mute); }
+  .profile__name { font-size: var(--step-3); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .profile__intro { max-width: 46ch; margin-bottom: 0.75rem; }
+  .profile__close-form { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; margin: 0; }
+  .profile__close { position: relative; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); cursor: pointer; }
+  .profile__close:hover { background: var(--yellow); }
+  .profile__close span::before, .profile__close span::after { content: ''; position: absolute; inset: 0; margin: auto; width: 1rem; height: 2px; background: var(--ink); transform: rotate(45deg); }
+  .profile__close span::after { transform: rotate(-45deg); }
+  @keyframes profile-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+
   @media (min-width: 62rem) {
     .team { grid-template-columns: 4fr 8fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
     .team__head { position: sticky; top: calc(var(--header-h) + 2rem); }
   }
-  @media (prefers-reduced-motion: reduce) { .team__faces img { transition: none; } .team__faces li:hover img { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .face img { transition: none; } .face:hover img { transform: none; } .profile[open] { animation: none; } }
 </style>

@@ -41,8 +41,18 @@ export const about = {
   team: {
     title: 'Our team',
     lead: 'The trainers and facilitators who bring each programme to life, at your office or an agreed venue.',
-    trainersLabel: 'Trainers',
-    facilitatorsLabel: 'Facilitators',
+    hint: 'Select a portrait to read more.',
+    label: 'Trainers & Facilitators',
+    cta: { label: 'Discuss Your Team’s Needs', href: routes.contact },
+    // One entry per portrait. Add more entries (and photos in /public/images/team) as profiles arrive.
+    members: [
+      {
+        src: '/images/team/trainer-14.webp',
+        name: 'Name to be added',
+        role: 'Trainer & Facilitator',
+        intro: 'Introduction to be added.',
+      },
+    ],
   },
   start: {
     title: 'Start Small. Keep Learning.',

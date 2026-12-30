@@ -76,4 +76,4 @@ if (empty($_SESSION['user'])) {
     exit;
 }
 
-dx_page('Website admin | Dynamix Plus', '<div id="app" class="app"><p class="loading">Loading…</p></div><noscript><p class="loading">Please enable JavaScript to use the admin.</p></noscript><script src="admin.js?v=3" defer></script>');
+dx_page('Website admin | Dynamix Plus', '<div id="app" class="app"><p class="loading">Loading…</p></div><noscript><p class="loading">Please enable JavaScript to use the admin.</p></noscript><script src="admin.js?v=4" defer></script>');

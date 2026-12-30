@@ -1,4 +1,5 @@
 import { applyOverrides } from './overrides';
+import { services, isHidden } from './services';
 
 // Site-wide settings: navigation, contact details, routes.
 // Every internal link on the site is defined here so pages can be added
@@ -64,7 +65,7 @@ export type NavItem = {
 // Order follows the copy document: Home, About, Workshops, Workplace Wellness,
 // Corporate Training, Facilitation Training, Tailored Programmes, Our Approach,
 // Contact. The four programme pages sit under "Workshops" in the dropdown.
-export const nav: NavItem[] = [
+const allNav: NavItem[] = [
   { label: 'Home', href: routes.home },
   { label: 'About', href: routes.about },
   {
@@ -82,7 +83,7 @@ export const nav: NavItem[] = [
   { label: 'Contact', href: routes.contact },
 ];
 
-export const footerNav = [
+const allFooter = [
   { label: 'Home', href: routes.home },
   { label: 'About', href: routes.about },
   { label: 'Workshops', href: routes.workshops },
@@ -94,3 +95,13 @@ export const footerNav = [
   { label: 'Contact', href: routes.contact },
   { label: 'Blog', href: '/blog/' },
 ];
+
+// Drop hidden programme pages and add duplicated ones next to them.
+const hiddenHrefs: string[] = (['wellness', 'corporate', 'facilitation', 'tailored'] as const)
+  .filter(isHidden)
+  .map((k) => ({ wellness: routes.wellness, corporate: routes.corporateTraining, facilitation: routes.facilitationTraining, tailored: routes.tailored })[k]);
+const shown = (i: { href: string }) => !hiddenHrefs.includes(i.href);
+const copies = services.copies.filter((p) => !p.hidden).map((p) => ({ label: p.title, href: `/${p.slug}` }));
+
+export const nav: NavItem[] = allNav.map((i) => (i.children ? { ...i, children: [...i.children.filter(shown), ...copies] } : i));
+export const footerNav = [...allFooter.filter(shown), ...copies];

@@ -6,4 +6,4 @@ dx_headers();
 try { dx_config(); dx_session(); } catch (Throwable) { header('Location: ./'); exit; }
 if (empty($_SESSION['user'])) { header('Location: ./'); exit; }
 ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage content</title><link rel="stylesheet" href="admin.css?v=3"></head>
-<body><header class="top"><a class="top__link" href="./">← Page text &amp; images</a><span class="top__spacer"></span><span id="tabs"></span></header><div id="msg" role="status"></div><main id="main" class="main manage"><p class="loading">Loading…</p></main><script src="manage.js?v=3" defer></script></body></html>
+<body><header class="top"><a class="top__link" href="./">← Page text &amp; images</a><span class="top__spacer"></span><span id="tabs"></span></header><div id="msg" role="status"></div><main id="main" class="main manage"><p class="loading">Loading…</p></main><script src="manage.js?v=4" defer></script></body></html>

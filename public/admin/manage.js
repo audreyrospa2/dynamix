@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  let D = {}, tab = ['Team', 'Enquiries'].find((t) => location.hash === `#${t}`) || 'Blog';
+  let D = {}, tab = ['Team', 'Enquiries', 'Pages'].find((t) => location.hash === `#${t}`) || 'Blog';
   const h = (tag, props = {}, ...kids) => {
     const el = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) k.startsWith('on') ? (el[k] = v) : v !== false && el.setAttribute(k, v);
@@ -70,7 +70,43 @@
 
   const row = (title, note, ...actions) => h('section', { class: 'card' }, h('h2', {}, title), h('p', { class: 'hint' }, note), h('div', {}, actions.flatMap((a) => [a, ' '])));
 
+  const NAMES = { wellness: 'Workplace Wellness', corporate: 'Corporate Training', facilitation: 'Facilitation Training', tailored: 'Tailored Programmes' };
+  const savePages = () => send('save-pages', { services: D.services }, LIVE);
+
+  function addCopy(base, data, title) {
+    D.services.copies.push({ base, title: `${title} (copy)`.slice(0, 60), slug: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-copy`, hidden: true, data: structuredClone(data) });
+    editPage(D.services.copies.at(-1));
+  }
+
+  function editPage(p) {
+    const inputs = [];
+    const walk = (node, trail) => Object.entries(node).forEach(([k, v]) => {
+      if (['href', 'id', 'tone'].includes(k)) return;
+      if (v && typeof v === 'object') walk(v, [...trail, k]);
+      else if (typeof v === 'string') inputs.push(field(node, k, [...trail, k].map((x) => (/^\d+$/.test(x) ? Number(x) + 1 : x)).join(' › '), k === 'src' || k === 'figure' ? 'image' : v.length > 80 ? 'area' : 'text'));
+    });
+    walk(p.data, []);
+    say('');
+    $('main').replaceChildren(h('section', { class: 'card' }, h('h2', {}, `Edit: ${p.title}`),
+      field(p, 'title', 'Menu name'), field(p, 'slug', 'Web address'), field(p, 'hidden', 'Hidden from the website', 'checkbox'), ...inputs,
+      h('div', {}, btn('Save', savePages, 'primary'), ' ', btn('Cancel', () => load()))));
+    window.scrollTo(0, 0);
+  }
+
   const views = {
+    Pages: () => [
+      Object.entries(NAMES).map(([key, name]) => {
+        const off = D.services.hidden.includes(key);
+        return row(name, off ? 'Hidden' : 'Visible',
+          btn(off ? 'Unhide' : 'Hide', () => { D.services.hidden = off ? D.services.hidden.filter((k) => k !== key) : [...D.services.hidden, key]; savePages(); }),
+          btn('Duplicate', () => addCopy(key, D.bases[key], name)));
+      }),
+      D.services.copies.map((p, i) => row(p.title, `/${p.slug}/ · ${p.hidden ? 'Hidden' : 'Visible'}`,
+        btn('Edit', () => editPage(p)),
+        btn(p.hidden ? 'Unhide' : 'Hide', () => { p.hidden = !p.hidden; savePages(); }),
+        btn('Duplicate', () => addCopy(p.base, p.data, p.title)),
+        btn('Delete', () => { if (confirm(`Delete “${p.title}”?`)) { D.services.copies.splice(i, 1); savePages(); } }))),
+    ],
     Blog: () => [
       btn('+ Add post', () => editPost({ date: new Date().toISOString().slice(0, 10), draft: true }, true), 'primary'),
       D.posts.map((p) => row(p.title, `${p.date} · ${p.draft ? 'Draft' : 'Published'}`,

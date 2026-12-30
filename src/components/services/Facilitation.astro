@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProgramSection from '../../components/ProgramSection.astro';
+import Mosaic from '../../components/Mosaic.astro';
+import CtaBand from '../../components/CtaBand.astro';
+const { c } = Astro.props;
+---
+
+<BaseLayout title={c.seo.title} description={c.seo.description}>
+  <PageHero title={c.hero.title} lead={c.hero.lead} body={c.hero.body} figure={c.hero.figure} />
+
+  <ProgramSection
+    id={c.practise.id}
+    title={c.practise.title}
+    list={c.practise.list}
+    takeaway={c.practise.takeaway}
+    focus={c.practise.focus}
+    format={c.practise.format}
+    tone="white"
+  />
+
+  <section class="section on-paper" aria-label="Facilitation training in practice">
+    <div class="wrap"><Mosaic images={c.gallery} label="Facilitation training in practice" /></div>
+  </section>
+
+  <CtaBand cta={c.cta} />
+</BaseLayout>

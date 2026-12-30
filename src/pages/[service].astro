@@ -1,0 +1,15 @@
+---
+import Wellness from '../components/services/Wellness.astro';
+import Corporate from '../components/services/Corporate.astro';
+import Facilitation from '../components/services/Facilitation.astro';
+import Tailored from '../components/services/Tailored.astro';
+import { services } from '../data/services';
+
+export function getStaticPaths() {
+  return services.copies.filter((p) => !p.hidden).map((p) => ({ params: { service: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const Page = ({ wellness: Wellness, corporate: Corporate, facilitation: Facilitation, tailored: Tailored } as any)[p.base];
+---
+
+<Page c={p.data} />

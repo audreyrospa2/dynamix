@@ -7,6 +7,8 @@ dx_headers();
 header('Content-Type: application/json; charset=utf-8');
 const BLOG = 'src/content/blog';
 const TEAM = 'src/data/team-members.json';
+const SERVICES = 'src/data/service-pages.json';
+const BASES = ['wellness', 'corporate', 'facilitation', 'tailored'];
 
 function out(array $d, int $s = 200) { http_response_code($s); echo json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit; }
 function gh_json(string $path): ?array {
@@ -47,6 +49,17 @@ function txt(array $a, string $k, int $max, bool $req = false): string {
     return $v;
 }
 
+/** Rebuilds a page from the template's shape, so links and layout values cannot be changed. */
+function merge(mixed $tpl, mixed $in, string $key, array &$files): mixed {
+    if (is_array($tpl)) {
+        foreach ($tpl as $k => $v) $tpl[$k] = merge($v, is_array($in) ? ($in[$k] ?? null) : null, (string)$k, $files);
+        return $tpl;
+    }
+    if (!is_string($tpl) || !is_string($in) || in_array($key, ['href', 'id', 'tone'], true)) return $tpl;
+    if ($key === 'src' || $key === 'figure') return image($in, $files);
+    return dx_clean_text($in, true) ?? $tpl;
+}
+
 try { dx_config(); dx_session(); } catch (Throwable) { out(['error' => 'Admin is not set up.'], 503); }
 if (empty($_SESSION['user'])) out(['error' => 'Please sign in at /admin/ first.'], 401);
 $a = (string)($_GET['action'] ?? '');
@@ -64,7 +77,7 @@ try {
         foreach (gh_json(BLOG) ?? [] as $f) if (str_ends_with($f['name'], '.json')) $posts[] = ['slug' => substr($f['name'], 0, -5)] + (gh_json($f['path']) ?? []);
         $mail = [];
         foreach (glob("$inbox/*.json") ?: [] as $f) $mail[] = ['id' => basename($f, '.json')] + (json_decode((string)file_get_contents($f), true) ?: []);
-        out(['csrf' => dx_csrf(), 'posts' => $posts, 'team' => gh_json(TEAM) ?? [], 'enquiries' => array_reverse($mail)]);
+        out(['csrf' => dx_csrf(), 'posts' => $posts, 'team' => gh_json(TEAM) ?? [], 'services' => gh_json(SERVICES), 'bases' => json_decode((string)@file_get_contents(__DIR__ . '/services.json'), true), 'enquiries' => array_reverse($mail)]);
     }
     if ($a === 'save-post') {
         $p = (array)($in['post'] ?? []);
@@ -94,6 +107,19 @@ try {
         foreach ((array)($in['team'] ?? []) as $m) $team[] = ['src' => image((string)($m['src'] ?? ''), $files), 'name' => txt($m, 'name', 100, true), 'role' => txt($m, 'role', 100, true), 'intro' => txt($m, 'intro', 1000, true)];
         $files[TEAM] = json_encode($team, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . "\n";
         commit($files, "Team update (by $who)");
+    } elseif ($a === 'save-pages') {
+        $bases = json_decode((string)file_get_contents(__DIR__ . '/services.json'), true);
+        $files = []; $copies = []; $seen = ['about', 'workshops', 'contact', 'blog', 'admin', 'our-approach', 'workplace-wellness', 'corporate-training', 'facilitation-training', 'tailored-programmes', 'index', '404', 'images'];
+        foreach ((array)($in['services']['copies'] ?? []) as $p) {
+            $slug = $p['slug'] ?? ''; $base = $p['base'] ?? '';
+            if (!$slugOk($slug) || in_array($slug, $seen, true)) out(['error' => 'Each new page needs its own web address (a-z, 0-9, hyphens).'], 422);
+            if (!in_array($base, BASES, true)) out(['error' => 'Unknown page type'], 422);
+            $seen[] = $slug;
+            $copies[] = ['slug' => $slug, 'base' => $base, 'title' => txt($p, 'title', 60, true), 'hidden' => !empty($p['hidden']), 'data' => merge($bases[$base], $p['data'] ?? null, '', $files)];
+        }
+        $hidden = array_values(array_intersect(BASES, (array)($in['services']['hidden'] ?? [])));
+        $files[SERVICES] = json_encode(['hidden' => $hidden, 'copies' => $copies], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . "\n";
+        commit($files, "Programme pages update (by $who)");
     } elseif ($a === 'delete-enquiry') {
         if (!preg_match('/^[0-9]{14}-[a-f0-9]{8}$/', (string)($in['id'] ?? ''))) out(['error' => 'Unknown enquiry'], 400);
         @unlink("$inbox/{$in['id']}.json");

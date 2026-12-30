@@ -123,7 +123,7 @@
       return h('li', {},
         h('button', { type: 'button', class: `nav__item${g.id === S.groupId && !S.query ? ' is-active' : ''}`, onclick: () => { S.groupId = g.id; S.query = ''; document.querySelector('.search').value = ''; renderNav(); renderMain(); window.scrollTo(0, 0); } },
           g.name, n ? h('span', { class: 'count' }, n) : null));
-    }), ...['Blog', 'Team', 'Enquiries'].map((name) => h('li', {}, h('a', { class: 'nav__item', href: `manage.php#${name}` }, name))));
+    }), ...['Pages', 'Blog', 'Team', 'Enquiries'].map((name) => h('li', {}, h('a', { class: 'nav__item', href: `manage.php#${name}` }, name))));
   }
 
   function renderMain() {

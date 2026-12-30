@@ -1,0 +1,8 @@
+---
+import Page from '../components/services/Facilitation.astro';
+import { facilitationPage as c } from '../data/pages';
+import { isHidden } from '../data/services';
+if (isHidden('facilitation')) return Astro.redirect('/workshops/');
+---
+
+<Page c={c} />

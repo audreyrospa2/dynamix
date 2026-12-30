@@ -1,0 +1,8 @@
+---
+import Page from '../components/services/Wellness.astro';
+import { wellnessPage as c } from '../data/pages';
+import { isHidden } from '../data/services';
+if (isHidden('wellness')) return Astro.redirect('/workshops/');
+---
+
+<Page c={c} />

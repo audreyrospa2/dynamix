@@ -1,8 +1,0 @@
----
-import Page from '../components/services/Tailored.astro';
-import { tailored as c } from '../data/pages';
-import { isHidden } from '../data/services';
-if (isHidden('tailored')) return Astro.redirect('/workshops/');
----
-
-<Page c={c} />

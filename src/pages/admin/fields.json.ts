@@ -14,7 +14,7 @@ type Section = { id: string; name: string; fields: Field[] };
 type Group = { id: string; name: string; sections: Section[] };
 
 // Never editable: links, ids, layout flags and functional lists.
-const SKIP = new Set(['href', 'id', 'tone', 'w', 'h', 'programmeOptions', 'groupSizes']);
+const SKIP = new Set(['href', 'id', 'tone', 'w', 'h', 'programmeOptions', 'groupSizes', 'members']);
 
 const GROUPS: Record<string, string> = {
   home: 'Home', about: 'About', workshopsPage: 'Workshops', wellnessPage: 'Workplace Wellness',

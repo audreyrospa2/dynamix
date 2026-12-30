@@ -79,7 +79,7 @@ import { contact } from '../data/site';
           <button class="btn btn--yellow" type="submit" data-channel="whatsapp">Send via WhatsApp</button>
           <button class="btn btn--line" type="submit" data-channel="email">Send by email</button>
         </div>
-        <p class="form__note">This opens WhatsApp or your email app with your message ready to send. Nothing is sent until you press send there.</p>
+        <p class="form__note">This opens WhatsApp or your email app with your message ready to send. A copy of your details is also saved for the Dynamix Plus team so we can follow up.</p>
       </form>
     </div>
   </section>
@@ -130,6 +130,9 @@ import { contact } from '../data/site';
         v('message'),
       ].filter((l): l is string => l !== null);
       const body = lines.join('\n');
+
+      // Keep a copy for the admin. keepalive lets it finish while WhatsApp or email opens.
+      fetch('/enquiry.php', { method: 'POST', body: new URLSearchParams(data as any), keepalive: true }).catch(() => {});
 
       if (channel === 'whatsapp') {
         window.open(`${form.dataset.wa}?text=${encodeURIComponent(body)}`, '_blank', 'noopener,noreferrer');

@@ -95,6 +95,7 @@
         h('span', { class: 'top__title' }, 'Website admin'),
         h('span', { id: 'pill-slot' }, pill()),
         h('span', { class: 'top__spacer' }),
+        h('a', { class: 'top__link', href: 'manage.php' }, 'Blog, team & enquiries'),
         h('a', { class: 'top__link', href: '/', target: '_blank', rel: 'noopener' }, 'View site ↗'),
         h('span', { class: 'top__user' }, S.user.name),
         h('button', { class: 'btn btn--ghost', type: 'button', onclick: logout }, 'Sign out'),

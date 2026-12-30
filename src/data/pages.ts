@@ -1,3 +1,4 @@
+import teamMembers from './team-members.json';
 // Copy for the inner pages.
 // Source: "Dynamix Plus — Complete Brand-Led Website Copy", sections 2 to 9.
 // Strings may contain <strong> where the document bolds a term (they are
@@ -44,15 +45,8 @@ export const about = {
     hint: 'Select a portrait to read more.',
     label: 'Trainers & Facilitators',
     cta: { label: 'Discuss Your Team’s Needs', href: routes.contact },
-    // One entry per portrait. Add more entries (and photos in /public/images/team) as profiles arrive.
-    members: [
-      {
-        src: '/images/team/trainer-14.webp',
-        name: 'Name to be added',
-        role: 'Trainer & Facilitator',
-        intro: 'Introduction to be added.',
-      },
-    ],
+    // Managed in /admin/manage.php
+    members: teamMembers,
   },
   start: {
     title: 'Start Small. Keep Learning.',

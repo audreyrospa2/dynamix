@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  let D = {}, tab = 'Blog';
+  let D = {}, tab = ['Team', 'Enquiries'].find((t) => location.hash === `#${t}`) || 'Blog';
   const h = (tag, props = {}, ...kids) => {
     const el = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) k.startsWith('on') ? (el[k] = v) : v !== false && el.setAttribute(k, v);

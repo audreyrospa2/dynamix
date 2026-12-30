@@ -100,7 +100,7 @@
         h('span', { class: 'top__user' }, S.user.name),
         h('button', { class: 'btn btn--ghost', type: 'button', onclick: logout }, 'Sign out'),
       ),
-      S.warning ? h('p', { class: 'banner banner--warn', role: 'status' }, S.warning) : null,
+      S.warning ? h('p', { class: 'banner banner--warn', role: 'status' }, S.warning) : '',
       h('div', { id: 'banner-slot' }),
       h('div', { class: 'layout' },
         h('nav', { class: 'nav', 'aria-label': 'Pages' },
@@ -123,7 +123,7 @@
       return h('li', {},
         h('button', { type: 'button', class: `nav__item${g.id === S.groupId && !S.query ? ' is-active' : ''}`, onclick: () => { S.groupId = g.id; S.query = ''; document.querySelector('.search').value = ''; renderNav(); renderMain(); window.scrollTo(0, 0); } },
           g.name, n ? h('span', { class: 'count' }, n) : null));
-    }));
+    }), ...['Blog', 'Team', 'Enquiries'].map((name) => h('li', {}, h('a', { class: 'nav__item', href: `manage.php#${name}` }, name))));
   }
 
   function renderMain() {
@@ -250,7 +250,7 @@
     const n = S.pending.size;
     bar.replaceChildren(
       h('span', { class: 'bar__msg' }, n ? `${n} unpublished change${n === 1 ? '' : 's'}` : 'No unpublished changes'),
-      n ? h('button', { class: 'btn btn--ghost', type: 'button', onclick: discard }, 'Discard changes') : null,
+      n ? h('button', { class: 'btn btn--ghost', type: 'button', onclick: discard }, 'Discard changes') : '',
       h('button', { class: 'btn btn--primary', type: 'button', disabled: !n || S.publishing, onclick: publish }, S.publishing ? 'Publishing…' : 'Publish changes'),
     );
     bar.classList.toggle('is-active', n > 0);

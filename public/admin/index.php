@@ -13,7 +13,7 @@ function dx_page(string $title, string $body, string $class = ''): void
     global $e;
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="robots" content="noindex, nofollow"><title>' . $e($title) . '</title>'
-        . '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="admin.css"></head><body class="' . $e($class) . '">'
+        . '<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="admin.css?v=3"></head><body class="' . $e($class) . '">'
         . $body . '</body></html>';
 }
 
@@ -76,4 +76,4 @@ if (empty($_SESSION['user'])) {
     exit;
 }
 
-dx_page('Website admin | Dynamix Plus', '<div id="app" class="app"><p class="loading">Loading…</p></div><noscript><p class="loading">Please enable JavaScript to use the admin.</p></noscript><script src="admin.js" defer></script>');
+dx_page('Website admin | Dynamix Plus', '<div id="app" class="app"><p class="loading">Loading…</p></div><noscript><p class="loading">Please enable JavaScript to use the admin.</p></noscript><script src="admin.js?v=3" defer></script>');

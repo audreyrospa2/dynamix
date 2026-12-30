@@ -1,0 +1,8 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/blog.css';
+interface Props { title: string; description: string; image?: string; type?: 'website' | 'article'; jsonLd?: object }
+---
+<BaseLayout {...Astro.props}>
+  <div class="bl"><slot /></div>
+</BaseLayout>

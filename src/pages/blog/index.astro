@@ -1,0 +1,57 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { getPosts, fmtDate, fmtShort } from '../../lib/blog';
+const posts = await getPosts();
+const [first, ...rest] = posts;
+---
+<BlogLayout title="Blog | Dynamix Plus" description="News, events and ideas from Dynamix Plus on developing people, teams and human intelligence at work." image={first?.data.cover}>
+  <section class="bl-hero">
+    <div class="bl-wrap">
+      <div class="bl-motif"><i></i><i></i><i></i><b></b></div>
+      <h1>Blog</h1>
+      <p>News, events and ideas from Dynamix Plus.</p>
+    </div>
+  </section>
+  <section class="bl-list">
+    <div class="bl-wrap">
+      {!first && <p class="bl-empty">No posts yet. Please check back soon.</p>}
+      {first && (
+        <article class="bl-feat">
+          <a href={`/blog/${first.id}/`}><img src={first.data.cover} alt={first.data.coverAlt} width="1200" height="630" fetchpriority="high" /></a>
+          <div class="bl-feat__t">
+            <div class="bl-tags">
+              {first.data.event && <span class="bl-tag bl-tag--ev">Event · {fmtShort(first.data.event.start)}</span>}
+              {first.data.tags.filter((t) => t !== 'Event').map((t) => <span class="bl-tag">{t}</span>)}
+            </div>
+            <h2><a href={`/blog/${first.id}/`}>{first.data.title}</a></h2>
+            <p class="bl-meta">{fmtDate(first.data.date)}</p>
+            <p>{first.data.excerpt}</p>
+            <div class="bl-cta" style="margin:.4rem 0 0">
+              {first.data.ctaUrl && <a class="bl-btn bl-btn--y" href={first.data.ctaUrl} target="_blank" rel="noopener noreferrer">{first.data.ctaLabel ?? 'Register'}</a>}
+              <a class="bl-btn bl-btn--line" href={`/blog/${first.id}/`}>Read more</a>
+            </div>
+          </div>
+        </article>
+      )}
+      {rest.length > 0 && (
+        <div class="bl-grid">
+          {rest.map((p) => (
+            <a class="bl-card" href={`/blog/${p.id}/`}>
+              <img src={p.data.cover} alt={p.data.coverAlt} width="1200" height="630" loading="lazy" />
+              <div class="bl-card__t">
+                <div class="bl-tags">
+                  {p.data.event && <span class="bl-tag bl-tag--ev">Event · {fmtShort(p.data.event.start)}</span>}
+                  {p.data.tags.filter((t) => t !== 'Event').slice(0, 2).map((t) => <span class="bl-tag">{t}</span>)}
+                </div>
+                <h3>{p.data.title}</h3>
+                <p class="bl-meta">{fmtDate(p.data.date)}</p>
+                <p>{p.data.excerpt}</p>
+                <span class="bl-more">Read more</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BlogLayout>

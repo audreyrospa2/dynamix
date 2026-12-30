@@ -1,0 +1,79 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import { getPosts, renderBody, eventJsonLd, fmtDate, fmtLongDate, fmtTime, fmtShort } from '../../lib/blog';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, others: posts.filter((p) => p.id !== post.id).slice(0, 3) } }));
+}
+const { post, others } = Astro.props;
+const d = post.data;
+const html = renderBody(d.body);
+const site = Astro.site ?? new URL('https://plus.onesparklabo.org');
+const ev = d.event;
+const cta = d.ctaUrl ? { href: d.ctaUrl, label: d.ctaLabel ?? 'Register now' } : undefined;
+---
+<BlogLayout title={`${d.title} | Dynamix Plus`} description={d.excerpt} image={d.cover} type="article" jsonLd={eventJsonLd(post, site)}>
+  <article class="bl-post">
+    <div class="bl-narrow">
+      <nav class="bl-crumb" aria-label="Breadcrumb"><a href="/blog/">Blog</a> / <span>{d.title}</span></nav>
+      <div class="bl-tags">
+        {ev && <span class="bl-tag bl-tag--ev">Event · {fmtShort(ev.start)}</span>}
+        {d.tags.filter((t) => t !== 'Event').map((t) => <span class="bl-tag">{t}</span>)}
+      </div>
+      <h1>{d.title}</h1>
+      <p class="bl-meta">Published {fmtDate(d.date)}{ev && <> · Event on {fmtLongDate(ev.start)}</>}</p>
+      {cta && (
+        <div class="bl-cta">
+          <a class="bl-btn bl-btn--y" href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label}</a>
+          {ev && <a class="bl-btn bl-btn--line" href="#details">Event details</a>}
+        </div>
+      )}
+    </div>
+    {d.poster && (
+      <figure class="bl-poster">
+        {cta ? (
+          <a href={cta.href} target="_blank" rel="noopener noreferrer" aria-label={`${cta.label}: ${d.title}`}>
+            <img src={d.poster} alt={d.posterAlt} width="1080" height="2842" fetchpriority="high" />
+          </a>
+        ) : (
+          <img src={d.poster} alt={d.posterAlt} width="1080" height="2842" fetchpriority="high" />
+        )}
+        {cta && <figcaption>Tap the poster to register.</figcaption>}
+      </figure>
+    )}
+    <div class="bl-narrow">
+      <div class="bl-prose" set:html={html} />
+      {ev && (
+        <section class="bl-ev" id="details">
+          <h2>Event details</h2>
+          <dl>
+            <div><dt>Date</dt><dd>{fmtLongDate(ev.start)}</dd></div>
+            <div><dt>Time</dt><dd>{fmtTime(ev.start)}{ev.end && <>–{fmtTime(ev.end)}</>}{ev.checkIn && <> (registration from {ev.checkIn})</>}</dd></div>
+            {ev.venue && <div><dt>Venue</dt><dd>{ev.venue}</dd></div>}
+            {ev.language && <div><dt>Language</dt><dd>{ev.language}</dd></div>}
+            {ev.fee && <div><dt>Fee</dt><dd>{ev.fee}</dd></div>}
+            {ev.capacity && <div><dt>Places</dt><dd>Limited to {ev.capacity}</dd></div>}
+            {ev.audience && <div><dt>For</dt><dd>{ev.audience}</dd></div>}
+          </dl>
+          {cta && <div class="bl-cta"><a class="bl-btn bl-btn--y" href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label}</a></div>}
+        </section>
+      )}
+      {!ev && cta && <div class="bl-cta"><a class="bl-btn bl-btn--y" href={cta.href} target="_blank" rel="noopener noreferrer">{cta.label}</a></div>}
+    </div>
+  </article>
+  {others.length > 0 && (
+    <section class="bl-related">
+      <div class="bl-wrap">
+        <h2>More from the blog</h2>
+        <div class="bl-grid">
+          {others.map((p) => (
+            <a class="bl-card" href={`/blog/${p.id}/`}>
+              <img src={p.data.cover} alt={p.data.coverAlt} width="1200" height="630" loading="lazy" />
+              <div class="bl-card__t"><h3>{p.data.title}</h3><p class="bl-meta">{fmtDate(p.data.date)}</p><span class="bl-more">Read more</span></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BlogLayout>

@@ -78,6 +78,7 @@ export const nav: NavItem[] = [
     ],
   },
   { label: 'Our Approach', href: routes.approach },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Contact', href: routes.contact },
 ];
 
@@ -91,4 +92,5 @@ export const footerNav = [
   { label: 'Tailored Programmes', href: routes.tailored },
   { label: 'Our Approach', href: routes.approach },
   { label: 'Contact', href: routes.contact },
+  { label: 'Blog', href: '/blog/' },
 ];
